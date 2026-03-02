@@ -1,21 +1,144 @@
-html, body, #root {
+:root {
+  --bg-color: #ffffff;
+  --text-color: #213547;
+  --border-color: #e2e8f0;
+  --sidebar-bg: #f8fafc;
+  --toolbar-bg: #ffffff;
+  --accent-color: #3b82f6;
+  --hover-bg: #f1f5f9;
+}
+
+[data-theme='dark'] {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --border-color: #1e293b;
+  --sidebar-bg: #1e293b;
+  --toolbar-bg: #0f172a;
+  --accent-color: #60a5fa;
+  --hover-bg: #334155;
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  height: 100%;
-  width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
   overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-.animate-spin {
-  animation: spin 1s linear infinite;
+.toolbar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background-color: var(--toolbar-bg);
+  border-bottom: 1px solid var(--border-color);
+  justify-content: space-between;
+  z-index: 10;
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.025em;
+  color: var(--accent-color);
+  margin-right: 16px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  opacity: 0.8;
+}
+
+.icon-button:hover {
+  background-color: var(--hover-bg);
+  opacity: 1;
+}
+
+.icon-button:active {
+  transform: scale(0.95);
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.editor-section {
+  flex: 1;
+  border-right: 1px solid var(--border-color);
+  position: relative;
+}
+
+.preview-section {
+  flex: 1;
+  background-color: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+  overflow: auto;
+}
+
+.preview-section img {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.loading-indicator {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: var(--accent-color);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #94a3b8;
+}
+
+.font-size-display {
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 24px;
+  text-align: center;
 }

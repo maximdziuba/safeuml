@@ -16,6 +16,8 @@ pub fn run() {
             child_process: Arc::clone(&child_process),
         })
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs::init())
         .setup(move |app| {
             // Resolve path to plantuml.jar in resources
             let resource_path = app
@@ -27,6 +29,8 @@ pub fn run() {
 
             // Spawn the background child process
             let child = Command::new("java")
+                .arg("-Dapple.awt.UIElement=true")
+                .arg("-Djava.awt.headless=true")
                 .arg("-jar")
                 .arg(resource_path)
                 .arg("-picoweb")
